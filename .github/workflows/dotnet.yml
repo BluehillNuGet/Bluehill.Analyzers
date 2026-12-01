@@ -34,6 +34,13 @@ jobs:
           path: ${{ github.workspace }}/.nuget/packages
           key: ${{ runner.os }}-nuget-${{ hashFiles('global.json', 'Directory.Packages.props') }} #hash of project files
           restore-keys: ${{ runner.os }}-nuget-
+      - uses: MWin10/get-csproj-version-fork@main
+        id: get-version
+        with:
+          file: ${{ env.NUGETPROJ }}
+      - name: echo
+        run: echo ${{ steps.get-version.outputs.version }}
+      - run: exit 1
       - name: Bump revision
         id: bump
         if: github.event_name == 'push'
