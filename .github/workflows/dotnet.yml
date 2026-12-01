@@ -36,6 +36,7 @@ jobs:
           restore-keys: ${{ runner.os }}-nuget-
       - uses: MWin10/get-csproj-version-fork@main
         id: get-version
+        if: github.event_name == 'push'
         with:
           file: ${{ env.NUGETPROJ }}
       - name: Describe
