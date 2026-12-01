@@ -38,22 +38,11 @@ jobs:
         id: get-version
         with:
           file: ${{ env.NUGETPROJ }}
-      - name: echo
-        run: echo ${{ steps.get-version.outputs.version }}
-      - run: exit 1
-      - name: Bump revision
-        id: bump
-        if: github.event_name == 'push'
-        uses: vers-one/dotnet-project-version-updater@v1.8
-        with:
-          file: ${{ env.NUGETPROJ }}
-          version: bump-revision
-          tags: props.Version, props.FileVersion
       - name: Describe
         id: describe
         if: github.event_name == 'push'
         shell: pwsh
-        run: echo "InfoVersion=$($(git describe --tags --long) -replace $(git describe --tags --abbrev=0),"${{ steps.bump.outputs.newVersion }}-from.$(git describe --tags --abbrev=0)")" >> $env:GITHUB_OUTPUT
+        run: echo "InfoVersion=$($(git describe --tags --long) -replace $(git describe --tags --abbrev=0),"${{ steps.get-version.outputs.version }}-from.$(git describe --tags --abbrev=0)")" >> $env:GITHUB_OUTPUT
       - name: Set Version
         if: github.event_name == 'push'
         uses: vers-one/dotnet-project-version-updater@v1.8
