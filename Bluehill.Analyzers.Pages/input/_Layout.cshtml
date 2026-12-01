@@ -6,7 +6,7 @@
 	<title>Bluehill.Analyzers - @Document.GetTitle()</title>
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 	<link rel="stylesheet" href="/css/app.css" />
-	@if (enableHighlight)
+	@if (EnableHighlight)
 	{
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
@@ -32,18 +32,11 @@
 
 @functions
 {
-	bool enableHighlight
+	bool EnableHighlight
 	{
 		get
 		{
-			var d = Document.Destination;
-
-			if (d.ToString() == "generator.html")
-			{
-				return true;
-			}
-
-			var s = d.Parent.ToString();
+			var s = Document.Destination.Parent.ToString();
 
 			// ReSharper disable once MergeIntoLogicalPattern
 			return s == "rule" || s == "refactoring" || s == "generator";

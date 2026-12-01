@@ -4,7 +4,6 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
-    <DevelopmentDependency>true</DevelopmentDependency>
     <NoPackageAnalysis>true</NoPackageAnalysis>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <PackageId>Bluehill.Analyzers</PackageId>
@@ -17,12 +16,13 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Bluehill.Analyzers.CodeFixes\Bluehill.Analyzers.CodeFixes.csproj" />
-  </ItemGroup>
-  <ItemGroup>
     <None Update="tools\*.ps1" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="" />
+    <None Include="$(MSBuildThisFileDirectory)\..\Bluehill.Analyzers.Attributes\bin\$(Configuration)\net20\Bluehill.Analyzers.Attributes.dll" Pack="true" PackagePath="ref/net20" />
+    <None Include="$(MSBuildThisFileDirectory)\..\Bluehill.Analyzers.Attributes\bin\$(Configuration)\netstandard2.0\Bluehill.Analyzers.Attributes.dll" Pack="true" PackagePath="ref/netstandard2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bluehill.Analyzers.Attributes\Bluehill.Analyzers.Attributes.csproj" />
+    <ProjectReference Include="..\Bluehill.Analyzers.CodeFixes\Bluehill.Analyzers.CodeFixes.csproj" />
   </ItemGroup>
   <Target Name="_AddAnalyzersToOutput">
     <ItemGroup>

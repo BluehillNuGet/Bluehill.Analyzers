@@ -5,15 +5,6 @@ Layout: /_Layout.cshtml
 
 <p>This generator generates ToStringFast and HasFlagFast extension methods for enumerations.</p>
 
-<h2>Attribute definition (Without <code>Bluehill.Analyzers.Attributes</code> package)</h2>
-
-```csharp
-namespace Bluehill;
-
-[AttributeUsage(AttributeTargets.Enum)]
-internal sealed class EnumExtensionsAttribute : Attribute;
-```
-
 <h2>Example usage</h2>
 
 ```csharp
