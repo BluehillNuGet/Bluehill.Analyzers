@@ -1,7 +1,6 @@
 root = true
 
-# C# 파일
-[*.cs]
+[*.{cs,c++,cc,cpp,cppm,cxx,h,h++,hh,hpp,hxx,inl,ipp,ixx,tlh,tli,xaml,razor}]
 
 #### Bluehill's config ####
 
@@ -260,7 +259,6 @@ dotnet_diagnostic.ca1001.severity = warning
 
 # Do not expose generic lists
 dotnet_diagnostic.ca1002.severity = warning
-dotnet_code_quality.ca1002.api_surface = all
 
 # Use generic event handler instances
 dotnet_diagnostic.ca1003.severity = warning
@@ -746,9 +744,6 @@ dotnet_diagnostic.ca1505.severity = suggestion
 
 # Avoid excessive class coupling
 dotnet_diagnostic.ca1506.severity = suggestion
-
-# Consider making public types internal
-dotnet_diagnostic.ca1515.severity = suggestion
 
 ### SYSLIB ###
 
@@ -1339,6 +1334,9 @@ dotnet_diagnostic.sa1208.severity = none
 # Element should begin with upper-case letter
 dotnet_diagnostic.sa1300.severity = none
 
+# FieldNamesMustNotContainUnderscore
+dotnet_diagnostic.sa1310.severity = none
+
 # Access modifier should be declared
 dotnet_diagnostic.sa1400.severity = none
 
@@ -1401,6 +1399,9 @@ dotnet_diagnostic.sa1642.severity = none
 
 # Destructor summary documentation should begin with standard text
 dotnet_diagnostic.sa1643.severity = none
+
+# FileNameMustMatchTypeName
+dotnet_diagnostic.sa1649.severity = none
 
 # Do not use placeholder elements
 dotnet_diagnostic.sa1651.severity = none
@@ -1609,7 +1610,6 @@ dotnet_naming_style.begins_with_i.required_suffix =
 dotnet_naming_style.begins_with_i.word_separator = 
 dotnet_naming_style.begins_with_i.capitalization = pascal_case
 
-[*.{cs,c++,cc,cpp,cppm,cxx,h,h++,hh,hpp,hxx,inl,ipp,ixx,tlh,tli}]
 # ReSharper properties
 resharper_accessor_owner_body = expression_body
 resharper_add_imports_to_deepest_scope = false
@@ -1731,7 +1731,7 @@ resharper_cpp_align_multiline_binary_expressions_chain = false
 resharper_cpp_anonymous_method_declaration_braces = end_of_line
 resharper_cpp_case_block_braces = next_line_shifted_2
 resharper_cpp_empty_block_style = together_same_line
-resharper_cpp_indent_switch_labels = false
+resharper_cpp_indent_switch_labels = true
 resharper_cpp_insert_final_newline = true
 resharper_cpp_invocable_declaration_braces = end_of_line
 resharper_cpp_keep_blank_lines_in_code = 2
@@ -3987,7 +3987,7 @@ resharper_cpp_if_can_be_replaced_by_constexpr_if_highlighting = suggestion
 resharper_cpp_implicit_default_constructor_not_available_highlighting = warning
 resharper_cpp_incompatible_pointer_conversion_highlighting = warning
 resharper_cpp_incomplete_switch_statement_highlighting = warning
-resharper_cpp_inconsistent_naming_highlighting = hint
+resharper_cpp_inconsistent_naming_highlighting = none
 resharper_cpp_incorrect_blank_lines_near_braces_highlighting = none
 resharper_cpp_initialized_value_is_always_rewritten_highlighting = warning
 resharper_cpp_integral_to_pointer_conversion_highlighting = warning
@@ -4103,8 +4103,8 @@ resharper_cpp_template_parameter_never_used_highlighting = hint
 resharper_cpp_template_parameter_shadowing_highlighting = warning
 resharper_cpp_this_arg_member_func_delegate_ctor_is_unsuported_by_dot_net_core_highlighting = none
 resharper_cpp_throw_expression_can_be_replaced_with_rethrow_highlighting = warning
-resharper_cpp_too_wide_scope_highlighting = suggestion
-resharper_cpp_too_wide_scope_init_statement_highlighting = hint
+resharper_cpp_too_wide_scope_highlighting = none
+resharper_cpp_too_wide_scope_init_statement_highlighting = none
 resharper_cpp_type_alias_never_used_highlighting = warning
 resharper_cpp_ue4_blueprint_callable_function_may_be_const_highlighting = hint
 resharper_cpp_ue4_blueprint_callable_function_may_be_static_highlighting = hint
@@ -4265,7 +4265,7 @@ resharper_if_std_is_constant_evaluated_can_be_replaced_highlighting = suggestion
 resharper_ignored_directive_highlighting = warning
 resharper_inactive_preprocessor_branch_highlighting = warning
 resharper_inconsistently_synchronized_field_highlighting = warning
-resharper_inconsistent_naming_highlighting = warning
+resharper_inconsistent_naming_highlighting = none
 resharper_inconsistent_order_of_locks_highlighting = warning
 resharper_incorrect_blank_lines_near_braces_highlighting = none
 resharper_indexing_by_invalid_range_highlighting = warning
@@ -5082,7 +5082,7 @@ resharper_xaml_redundant_freeze_attribute_highlighting = warning
 resharper_xaml_redundant_grid_definitions_highlighting = warning
 resharper_xaml_redundant_grid_span_highlighting = warning
 resharper_xaml_redundant_modifiers_attribute_highlighting = warning
-resharper_xaml_redundant_namespace_alias_highlighting = warning
+resharper_xaml_redundant_namespace_alias_highlighting = none
 resharper_xaml_redundant_name_attribute_highlighting = warning
 resharper_xaml_redundant_property_type_qualifier_highlighting = warning
 resharper_xaml_redundant_resource_highlighting = warning

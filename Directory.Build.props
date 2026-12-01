@@ -6,8 +6,9 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/BluehillNuGet/Bluehill.Analyzers</RepositoryUrl>
     <AssemblyVersion>1</AssemblyVersion>
-    <FileVersion>1.9.2</FileVersion>
-    <Version>1.9.2</Version>
+    <FileVersion>1.9.3</FileVersion>
+    <Version>1.9.3-alpha.0</Version>
     <NoWarn>$(NoWarn);RS2008;SA1600</NoWarn>
+    <DoNotGenerateSymbolPackages>true</DoNotGenerateSymbolPackages>
   </PropertyGroup>
 </Project>
