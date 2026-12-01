@@ -102,15 +102,15 @@ jobs:
       - uses: actions/checkout@v7
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
-      - name: Download Package artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: ${{ github.event.repository.name }}.nupkg
       - name: NuGet login
         uses: NuGet/login@v1
         id: login
         with:
           user: na1307
+      - name: Download Package artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ github.event.repository.name }}.nupkg
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v3
         with:
